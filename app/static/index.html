@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cited: ask your documents</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ffe45c'/%3E%3Cpath d='M8 10h16M8 16h16M8 22h9' stroke='%2317202e' stroke-width='3'/%3E%3C/svg%3E">
+<meta name="description" content="Ask questions about your documents and see the exact passage behind every answer.">
+<style>
+:root{--bg:#f3f5f8;--panel:#fff;--ink:#17202e;--soft:#566174;--line:#d9dfe8;--accent:#1f4fd1;--on-accent:#fff;--mark:#ffe45c;--mark-ink:#17202e;--warn:#8a4b00;--warn-bg:#fff3dc}
+@media (prefers-color-scheme:dark){:root{--bg:#10151d;--panel:#18202b;--ink:#e8edf5;--soft:#a0acbf;--line:#2c3746;--accent:#8fb0ff;--on-accent:#10151d;--mark:#e8c93a;--mark-ink:#17202e;--warn:#ffcf87;--warn-bg:#3a2b12;color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;height:100dvh;background:var(--bg);color:var(--ink);font:16px/1.55 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;display:grid;grid-template:auto minmax(0,1fr)/264px minmax(0,1fr) 340px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+header{grid-column:1/-1;display:flex;align-items:baseline;gap:12px;padding:14px 24px;background:var(--panel);border-bottom:1px solid var(--line)}
+h1{font-size:21px;margin:0;font-weight:700}
+h1 span{background:var(--mark);color:var(--mark-ink);padding:0 5px;border-radius:3px}
+header p{margin:0;color:var(--soft);font-size:15px}
+h2{font-size:15px;margin:0 0 10px}
+aside{padding:20px;overflow:auto}
+#docs{border-right:1px solid var(--line)}
+#docs ul{list-style:none;margin:0 0 16px;padding:0}
+#docs li{display:flex;align-items:flex-start;gap:8px;padding:6px 0;font-size:15px}
+#docs label{display:flex;gap:8px;flex:1;min-width:0;cursor:pointer}
+#docs label span{overflow-wrap:anywhere}
+#docs input[type=checkbox]{margin:5px 0 0;accent-color:var(--accent)}
+.remove{border:0;background:none;color:var(--soft);font-size:14px;text-decoration:underline;padding:2px}
+.note{color:var(--soft);font-size:14px;margin:10px 0 0}
+.add{width:100%;border:1px solid var(--accent);color:var(--accent);background:none;border-radius:8px;padding:9px;font-weight:600}
+.add:disabled{opacity:.6;cursor:wait}
+main{display:flex;flex-direction:column;min-height:0;background:var(--panel)}
+#log{flex:1;overflow:auto;padding:28px 32px}
+#log>*{max-width:660px;margin-inline:auto}
+.empty h2{font-size:24px;line-height:1.25;margin:4vh 0 8px;text-wrap:balance}
+.empty p{color:var(--soft);margin:0 0 18px}
+.try{display:block;width:100%;text-align:left;border:1px solid var(--line);background:none;border-radius:8px;padding:11px 14px;margin:0 0 8px}
+.try:hover{border-color:var(--accent)}
+.q{font-weight:650;margin-top:26px;font-size:17px;overflow-wrap:anywhere}
+.a{margin-top:6px;white-space:pre-wrap;overflow-wrap:anywhere}
+.a.wait{color:var(--soft)}
+.cite{border:0;background:var(--mark);color:var(--mark-ink);border-radius:4px;font-size:13px;font-weight:700;line-height:1;padding:3px 6px;margin:0 1px 0 3px;vertical-align:2px}
+.cite[aria-pressed=true]{outline:2px solid var(--accent)}
+.flag{background:var(--warn-bg);color:var(--warn);border-radius:8px;padding:9px 12px;font-size:15px;margin-top:10px}
+form{display:flex;gap:10px;padding:14px 32px 20px;max-width:724px;width:100%;margin-inline:auto}
+#question{flex:1;min-width:0;border:1px solid var(--soft);border-radius:8px;background:var(--bg);padding:11px 14px;font-size:16px}
+.send{border:0;border-radius:8px;background:var(--accent);color:var(--on-accent);padding:0 20px;font-weight:650}
+.send:disabled{opacity:.55;cursor:default}
+#sources{border-left:1px solid var(--line)}
+.passage{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:13px 14px;margin-bottom:12px;font-size:15px}
+.passage.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.passage .where{font-weight:650;overflow-wrap:anywhere}
+.passage .spot{color:var(--soft);font-size:14px}
+.passage p{margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+mark{background:var(--mark);color:var(--mark-ink);border-radius:2px;padding:1px 0}
+details summary{cursor:pointer;color:var(--soft);font-size:15px;margin-bottom:12px}
+#close,#toggle{display:none}
+@media (max-width:1000px){
+ body{grid-template:auto auto minmax(0,1fr)/minmax(0,1fr)}
+ header{padding:12px 16px;flex-wrap:wrap;gap:2px 12px}
+ #docs{border:0;border-bottom:1px solid var(--line);padding:12px 16px;max-height:30dvh}
+ #docs>:not(#toggle),#docs h2{display:none}
+ #docs.open>:not(#toggle):not(#file):not(h2){display:block}
+ #docs{max-height:50dvh}#docs ul{margin-bottom:10px}
+ #toggle{display:block;width:100%;text-align:left;border:0;background:none;padding:2px 0;font-weight:650}
+ #toggle::after{content:"Show";float:right;color:var(--accent)}
+ .open #toggle::after{content:"Hide"}
+ #log{padding:16px}form{padding:12px 16px 16px}
+ .empty h2{margin-top:4px;font-size:21px}
+ #sources{position:fixed;inset:auto 0 0;max-height:62dvh;background:var(--bg);border:0;border-top:1px solid var(--line);box-shadow:0 -8px 30px #0004;display:none;padding:16px}
+ #sources.open{display:block}
+ #close{display:inline;float:right;border:0;background:none;color:var(--accent);font-weight:650;padding:0 4px}
+}
+</style>
+</head>
+<body>
+<header><h1><span>Cited</span></h1><p>Ask your documents. Every answer shows where it came from.</p></header>
+<aside id="docs" aria-label="Documents">
+ <button id="toggle" type="button" aria-expanded="false">Documents</button>
+ <h2>Documents to search</h2>
+ <ul id="list"></ul>
+ <input id="file" type="file" accept=".pdf,.docx,.md,.txt" hidden>
+ <button class="add" id="add" type="button">Add a document</button>
+ <p class="note" id="status" role="status">PDF, Word, Markdown or text.</p>
+</aside>
+<main>
+ <div id="log" aria-live="polite">
+  <div class="empty" id="empty">
+   <h2>What do you want to know?</h2>
+   <p>The sample documents belong to a made-up home goods store. Try one of these, or add your own file.</p>
+   <button class="try" type="button">How long do I have to return something?</button>
+   <button class="try" type="button">Can a sofa be delivered to Hawaii?</button>
+   <button class="try" type="button">My cafe bought a chair and it broke. Is it under warranty?</button>
+   <button class="try" type="button">Do you price match other stores?</button>
+  </div>
+ </div>
+ <form id="form">
+  <input id="question" maxlength="500" autocomplete="off" aria-label="Your question" placeholder="Ask a question about the documents">
+  <button class="send" id="send">Ask</button>
+ </form>
+</main>
+<aside id="sources" aria-label="Sources"><button id="close" type="button">Close</button><h2>Sources</h2><div id="passages"><p class="note" style="margin:0">The passages behind each answer appear here.</p></div></aside>
+<script>
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+let history = [], docs = [], off = new Set(), busy = false;
+
+async function api(path, options) {
+  const r = await fetch(path, options);
+  if (!r.ok) { let m = "Something went wrong. Try again."; try { const d = (await r.json()).detail; if (typeof d === "string") m = d; } catch {} throw new Error(m); }
+  return r;
+}
+async function loadDocs() {
+  const data = await (await api("api/documents")).json();
+  docs = data.documents;
+  $("list").replaceChildren(...docs.map(d => {
+    const li = el("li"), label = el("label"), box = el("input");
+    box.type = "checkbox"; box.checked = !off.has(d.id);
+    box.onchange = () => box.checked ? off.delete(d.id) : off.add(d.id);
+    label.append(box, el("span", "", d.name)); li.append(label);
+    if (!d.sample) {
+      const x = el("button", "remove", "Remove"); x.type = "button"; x.setAttribute("aria-label", "Remove " + d.name);
+      x.onclick = async () => { try { await api("api/documents/" + d.id, {method: "DELETE"}); await loadDocs(); } catch (e) { $("status").textContent = e.message; } };
+      li.append(x);
+    }
+    return li;
+  }));
+  $("toggle").textContent = `Documents (${docs.length})`;
+  return data;
+}
+$("toggle").onclick = () => $("toggle").setAttribute("aria-expanded", $("docs").classList.toggle("open"));
+$("add").onclick = () => $("file").click();
+$("file").onchange = async () => {
+  const file = $("file").files[0]; if (!file) return;
+  $("add").disabled = true; $("status").textContent = "Reading " + file.name + "…";
+  try {
+    const body = new FormData(); body.append("file", file);
+    const doc = await (await api("api/documents", {method: "POST", body})).json();
+    docs.filter(d => d.sample).forEach(d => off.add(d.id));
+    const data = await loadDocs();
+    $("status").textContent = `Added ${doc.name}. Now searching only your files. They're deleted after ${data.keep_minutes} minutes.`;
+    $("question").focus();
+  } catch (e) { $("status").textContent = e.message; }
+  $("add").disabled = false; $("file").value = "";
+};
+
+const terms = s => new Set((s.toLowerCase().match(/[a-z0-9$%]+/g) || []).filter(w => w.length > 2 || /\d/.test(w)));
+function markBest(target, passage, claim) {
+  // Highlight the sentence that shares the most words with the claim that cites it.
+  const parts = passage.split(/(?<=[.!?])\s+|\n/), want = terms(claim);
+  const score = parts.map(p => { const t = terms(p); let n = 0; t.forEach(w => { if (want.has(w)) n += /\d/.test(w) ? 3 : 1; }); return n / Math.sqrt(t.size + 3); });
+  const best = score.indexOf(Math.max(...score));
+  parts.forEach((p, i) => target.append(i === best && score[i] > 0 ? el("mark", "", p) : p, i < parts.length - 1 ? " " : ""));
+}
+function showSources(turn, active) {
+  const {passages, cited, claims} = turn, card = (p, n) => {
+    const c = el("div", "passage" + (n === active ? " on" : ""));
+    c.append(el("div", "where", `${n}. ${p.name}`));
+    const spot = [p.page && "Page " + p.page, p.heading].filter(Boolean).join(", ");
+    if (spot) c.append(el("div", "spot", spot));
+    const body = el("p"); claims[n] ? markBest(body, p.text, claims[n]) : body.append(p.text);
+    c.append(body); return c;
+  };
+  const used = cited.map(n => card(passages[n - 1], n));
+  const rest = passages.map((p, i) => i + 1).filter(n => !cited.includes(n));
+  const out = used;
+  if (rest.length) {
+    const more = el("details"); more.open = !cited.length;
+    more.append(el("summary", "", cited.length ? `${rest.length} more searched` : "Closest passages found"), ...rest.map(n => card(passages[n - 1], n)));
+    out.push(more);
+  }
+  if (!passages.length) out.push(el("p", "note", "Nothing in the documents was close to this question."));
+  $("passages").replaceChildren(...out);
+  document.querySelectorAll(".cite").forEach(b => b.setAttribute("aria-pressed", b.turn === turn && b.n === active));
+  $("passages").querySelector(".on")?.scrollIntoView({block: "nearest"});
+}
+$("close").onclick = () => $("sources").classList.remove("open");
+
+function renderAnswer(box, turn) {
+  box.replaceChildren(); let start = 0; turn.claims = {};
+  for (const m of turn.answer.matchAll(/\[(\d+)\]/g)) {
+    const before = turn.answer.slice(0, m.index).replace(/\[\d+\]/g, "").trim();
+    turn.claims[m[1]] ??= before.split(/(?<=[.!?])\s+|\n/).slice(-1)[0];
+    box.append(turn.answer.slice(start, m.index).replace(/ $/, ""));
+    const b = el("button", "cite", m[1]); b.type = "button"; b.n = +m[1]; b.turn = turn;
+    b.setAttribute("aria-label", "Show source " + m[1]);
+    b.onclick = () => { showSources(turn, b.n); $("sources").classList.add("open"); };
+    box.append(b); start = m.index + m[0].length;
+  }
+  box.append(turn.answer.slice(start));
+}
+async function ask(question) {
+  if (busy || !question) return;
+  busy = $("send").disabled = true; $("empty")?.remove(); $("question").value = "";
+  const box = el("div", "a wait", "Searching the documents…");
+  $("log").append(el("div", "q", question), box); box.scrollIntoView({block: "end"});
+  const turn = {passages: [], cited: [], claims: {}, answer: ""};
+  const fail = m => { box.className = "a"; box.textContent = m; if (turn.passages.length) showSources(turn); };
+  try {
+    const ids = docs.filter(d => !off.has(d.id)).map(d => d.id);
+    if (!ids.length) throw new Error("Choose at least one document to search.");
+    const r = await api("api/ask", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({question, history: history.slice(-4), doc_ids: ids})});
+    const reader = r.body.getReader(), decoder = new TextDecoder(); let buffer = "", ended = false;
+    for (;;) {
+      const {done, value} = await reader.read(); if (done) break;
+      buffer += decoder.decode(value, {stream: true});
+      const events = buffer.split("\n\n"); buffer = events.pop();
+      for (const raw of events) {
+        const e = JSON.parse(raw.slice(6));
+        if (e.type === "sources") { turn.passages = e.passages; if (e.passages.length) box.textContent = "Reading the best passages…"; }
+        if (e.type === "token") { box.className = "a"; turn.answer += e.text; box.textContent = turn.answer; }
+        if (e.type === "error") { ended = true; fail(e.message); }
+        if (e.type === "done") {
+          ended = true; Object.assign(turn, e); box.className = "a"; renderAnswer(box, turn); showSources(turn);
+          if (e.found && !e.cited.length) $("log").append(el("div", "flag", "This answer didn't point to a source. Check it against the passages."));
+          if (e.unverified.length) $("log").append(el("div", "flag", `Check this: ${e.unverified.join(", ")} isn't written in the passages.`));
+          history.push({role: "user", content: question}, {role: "assistant", content: e.answer.slice(0, 1500)});
+        }
+      }
+      $("log").scrollTop = $("log").scrollHeight;
+    }
+    if (!ended) fail("The answer was cut off. Try again.");
+  } catch (e) { fail(e instanceof TypeError ? "The connection dropped. Try again." : e.message); }
+  busy = $("send").disabled = false; $("question").focus({preventScroll: true});
+}
+$("form").onsubmit = e => { e.preventDefault(); ask($("question").value.trim()); };
+document.querySelectorAll(".try").forEach(b => b.onclick = () => ask(b.textContent));
+loadDocs().catch(e => $("status").textContent = e.message);
+</script>
+</body>
+</html>
