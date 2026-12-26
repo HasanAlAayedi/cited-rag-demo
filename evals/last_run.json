@@ -1,0 +1,212 @@
+{
+ "model": "gemma-3-4b-it",
+ "summary": {
+  "right source found": "16/16",
+  "right answer": "15/16",
+  "cited the right document": "16/16",
+  "admitted it didn't know": "8/8",
+  "seconds per question": 8.0
+ },
+ "answers": [
+  {
+   "question": "How long do I have to return something?",
+   "pass": true,
+   "answer": "You can return most items within 45 days of delivery [1]. Clearance items can be returned within 14 days, for store credit only [1].",
+   "cited": [
+    1
+   ],
+   "unverified": []
+  },
+  {
+   "question": "Can I return a clearance item for cash?",
+   "pass": true,
+   "answer": "- Yes, clearance items can be returned within 14 days for store credit [1].",
+   "cited": [
+    1
+   ],
+   "unverified": []
+  },
+  {
+   "question": "How much does return shipping cost?",
+   "pass": true,
+   "answer": "Return shipping costs $6.95, taken from your refund [1].",
+   "cited": [
+    1
+   ],
+   "unverified": []
+  },
+  {
+   "question": "Can I send back a candle I already lit?",
+   "pass": true,
+   "answer": "We can't accept returns of candles that have been lit [1].",
+   "cited": [
+    1
+   ],
+   "unverified": []
+  },
+  {
+   "question": "When will I get my refund?",
+   "pass": true,
+   "answer": "Refunds go to the original payment method within 5 business days after the box reaches our warehouse. [1] Your bank may take a few more days to show it.",
+   "cited": [
+    1
+   ],
+   "unverified": []
+  },
+  {
+   "question": "What does express delivery cost?",
+   "pass": true,
+   "answer": "Express shipping costs $18 [1].",
+   "cited": [
+    1
+   ],
+   "unverified": []
+  },
+  {
+   "question": "How much do I have to spend to get free shipping?",
+   "pass": true,
+   "answer": "- Orders over $75 qualify for free shipping [1].",
+   "cited": [
+    1
+   ],
+   "unverified": []
+  },
+  {
+   "question": "Can a sofa be delivered to Hawaii?",
+   "pass": true,
+   "answer": "No, sofas cannot be shipped to Hawaii. [2]",
+   "cited": [
+    2
+   ],
+   "unverified": []
+  },
+  {
+   "question": "My package arrived damaged. How long do I have to report it?",
+   "pass": true,
+   "answer": "Tell us within 7 days of delivery [1].",
+   "cited": [
+    1
+   ],
+   "unverified": []
+  },
+  {
+   "question": "How long is a wooden bed frame covered?",
+   "pass": true,
+   "answer": "Wood frames are covered for 10 years [1].",
+   "cited": [
+    1
+   ],
+   "unverified": []
+  },
+  {
+   "question": "My cafe bought a chair and it broke. Is it under warranty?",
+   "pass": true,
+   "answer": "Using the furniture in a business, such as a cafe, ends the warranty [2].",
+   "cited": [
+    2
+   ],
+   "unverified": []
+  },
+  {
+   "question": "What does a repair visit cost after 3 years?",
+   "pass": true,
+   "answer": "Each visit costs $60, and parts under warranty stay free [1].",
+   "cited": [
+    1
+   ],
+   "unverified": []
+  },
+  {
+   "question": "Is a floor model covered by the warranty?",
+   "pass": true,
+   "answer": "Floor models are sold as is and are covered for 90 days only [1].",
+   "cited": [
+    1
+   ],
+   "unverified": []
+  },
+  {
+   "question": "How much paid time off do full-time staff get?",
+   "pass": true,
+   "answer": "Full-time staff earn 15 days of paid time off each year [1]. Up to 5 unused days carry over into the next year [1].",
+   "cited": [
+    1
+   ],
+   "unverified": []
+  },
+  {
+   "question": "Do unused sick days carry over?",
+   "pass": false,
+   "answer": "- Up to 5 unused days carry over into the next year [2].",
+   "cited": [
+    2
+   ],
+   "unverified": []
+  },
+  {
+   "question": "Are you open on New Year's Day?",
+   "pass": true,
+   "answer": "- Yes, the store is open from 11 a.m. to 5 p.m. [1]",
+   "cited": [
+    1
+   ],
+   "unverified": []
+  },
+  {
+   "question": "Do you price match other stores?",
+   "pass": true,
+   "answer": "I couldn't find that in these documents.",
+   "cited": [],
+   "unverified": []
+  },
+  {
+   "question": "What is the phone number for customer service?",
+   "pass": true,
+   "answer": "I couldn't find that in these documents.",
+   "cited": [],
+   "unverified": []
+  },
+  {
+   "question": "Do you ship to Germany?",
+   "pass": true,
+   "answer": "I couldn't find that in these documents.",
+   "cited": [],
+   "unverified": []
+  },
+  {
+   "question": "How much is parental leave?",
+   "pass": true,
+   "answer": "I couldn't find that in these documents.",
+   "cited": [],
+   "unverified": []
+  },
+  {
+   "question": "Who founded Harbor & Pine?",
+   "pass": true,
+   "answer": "I couldn't find that in these documents.",
+   "cited": [],
+   "unverified": []
+  },
+  {
+   "question": "Can I pay in installments?",
+   "pass": true,
+   "answer": "I couldn't find that in these documents.",
+   "cited": [],
+   "unverified": []
+  },
+  {
+   "question": "What is the capital of France?",
+   "pass": true,
+   "answer": "I couldn't find that in these documents.",
+   "cited": [],
+   "unverified": []
+  },
+  {
+   "question": "Which sofa color is most popular?",
+   "pass": true,
+   "answer": "I couldn't find that in these documents.",
+   "cited": [],
+   "unverified": []
+  }
+ ]
+}
