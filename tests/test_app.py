@@ -87,6 +87,11 @@ def test_grouped_citations_are_understood():
     assert rag.check("Yes [1, 2].", [{"name": "a", "heading": "", "text": "t"}] * 2)["cited"] == [1, 2]
 
 
+def test_other_citation_styles_are_understood():
+    done = rag.check("Yes【1】. Also this【2†L1-L4】 and【1, 2】.", [{"name": "a", "heading": "", "text": "t"}] * 2)
+    assert done["answer"] == "Yes[1]. Also this[2] and[1][2]." and done["cited"] == [1, 2] and not done["unverified"]
+
+
 def test_follow_up_is_rewritten_before_searching(store):
     stream = fake("How long do I have to return clearance items?", "14 days, for store credit [1].")
     history = [{"role": "user", "content": "How long do I have to return something?"},
