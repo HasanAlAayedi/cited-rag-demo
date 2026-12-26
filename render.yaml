@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: cited
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: LLM_BASE_URL
+        value: https://api.groq.com/openai/v1
+      - key: LLM_MODEL
+        value: openai/gpt-oss-120b
+      - key: LLM_REASONING_EFFORT
+        value: low
+      - key: LLM_MAX_TOKENS
+        value: "1200"
+      - key: LLM_API_KEY
+        sync: false # Render asks for this once and keeps it secret
