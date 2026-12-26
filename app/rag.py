@@ -62,6 +62,8 @@ def check(answer, passages):
     Removes citations to passages that don't exist, and lists any number in the answer
     that does not appear in the passages, which is the most damaging kind of mistake.
     """
+    # Some models write citations as 【1】 or 【1†L2-L5】 instead of [1].
+    answer = re.sub(r"【\s*(\d+(?:\s*,\s*\d+)*)[^】]*】", r"[\1]", answer)
     answer = re.sub(r"\[(\d+(?:\s*,\s*\d+)+)\]", lambda m: "".join(f"[{n.strip()}]" for n in m[1].split(",")), answer)
     cited = []
 
